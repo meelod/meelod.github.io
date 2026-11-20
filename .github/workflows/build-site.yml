@@ -13,6 +13,7 @@ on:
       - "scripts/build-curations.mjs"
       - "index.html"
       - "404.html"
+      - "work/index.html"
       - "projects/index.html"
       - "features/index.html"
       - "writing/index.html"

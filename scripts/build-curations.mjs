@@ -73,7 +73,7 @@ ${viewer ? `  <script src="/assets/js/gallery.js?v=${jsVersion}" defer></script>
     <header>
       <a class="name" href="/">Meelod Waheed</a>
       <nav aria-label="Primary">
-        <a href="/projects/">Projects</a>
+        <a href="/work/">Work</a>
         <a class="active" href="/curations/" aria-current="page">Curations</a>
         <a href="/features/">Features</a>
       </nav>
@@ -158,11 +158,11 @@ ${figures}
   }));
 }
 
-for (const path of ["index.html", "projects/index.html", "features/index.html", "writing/index.html", "404.html"]) {
+for (const path of ["index.html", "work/index.html", "projects/index.html", "features/index.html", "writing/index.html", "404.html"]) {
   const content = await readFile(root + path, "utf8");
   await writeFile(root + path, content.replace(/href="\/assets\/css\/style\.css(?:\?v=[^"]*)?"/g, `href="/assets/css/style.css?v=${cssVersion}"`));
 }
 
-const routes = ["/", "/projects/", "/features/", "/curations/", ...collections.map((collection) => `/curations/${collection.slug}/`)];
+const routes = ["/", "/work/", "/features/", "/curations/", ...collections.map((collection) => `/curations/${collection.slug}/`)];
 await writeFile(`${root}sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((path) => `  <url><loc>${base}${path}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`Built ${collections.length} collections with ${collections.reduce((sum, collection) => sum + collection.items.length, 0)} images.`);
